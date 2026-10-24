@@ -40,10 +40,33 @@
       pointer-events: none;
       z-index: 10;
     }
+    #question {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(640px, calc(100% - 32px));
+      text-align: center;
+      color: rgba(255, 255, 255, 0.75);
+      font: 15px/1.45 system-ui, -apple-system, sans-serif;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #question.visible { opacity: 1; }
+    #question .meta {
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
   </style>
 </head>
 <body>
   <canvas id="c"></canvas>
+  <div id="question"><div class="text"></div><div class="meta"></div></div>
   <div id="databar">Open Trivia DB · waiting…</div>
   <div id="desc">Tap to add wisps — each one brings a trivia question's weight and hue. The network finds its balance.</div>
   <script>
@@ -233,6 +256,7 @@
 
   async function spawnCluster(px, py) {
     const trivia = await fetchTrivia();
+    showQuestion(trivia);
     const hue = categoryToHue(trivia.category);
     const mass = difficultyToMass(trivia.difficulty);
     const size = C.clusterSizeMin + Math.floor(Math.random() * (C.clusterSizeMax - C.clusterSizeMin + 1));
@@ -260,6 +284,18 @@
 
     nodeCount = nodes.length;
     updateDataBar();
+  }
+
+  function showQuestion(trivia) {
+    const el = document.getElementById('question');
+    if (!el) return;
+    if (!trivia.question) {
+      el.classList.remove('visible');
+      return;
+    }
+    el.querySelector('.text').textContent = trivia.question;
+    el.querySelector('.meta').textContent = `${trivia.category} · ${trivia.difficulty}`;
+    el.classList.add('visible');
   }
 
   function updateDataBar() {

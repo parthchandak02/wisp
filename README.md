@@ -34,8 +34,8 @@ The page starts with 8 to 12 random wisps tied to their three nearest neighbours
 Weak gravity pulls everything down, the springs pull it back together, and damping lets the web
 settle. Each click or tap fetches one question from [Open Trivia DB](https://opentdb.com/) and
 drops a cluster of three to five new wisps there, each tied to the nearest existing one. The
-question text itself is never shown; only its category and difficulty are used. No API key or
-library is needed.
+question appears at the top of the screen with its category and difficulty, which also set the
+wisps' colour and weight. No API key or library is needed.
 
 ## How it works
 
