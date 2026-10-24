@@ -40,6 +40,10 @@
       pointer-events: none;
       z-index: 10;
     }
+    /* On narrow screens the description wraps; keep the data bar above it */
+    @media (max-width: 720px) {
+      #databar { bottom: 84px; }
+    }
     #question {
       position: fixed;
       top: 24px;
